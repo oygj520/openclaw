@@ -4,7 +4,6 @@ import com.todolist.dto.TodoRequest;
 import com.todolist.dto.TodoResponse;
 import com.todolist.entity.Todo;
 import com.todolist.repository.TodoRepository;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -12,10 +11,13 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
-@RequiredArgsConstructor
 public class TodoService {
     
     private final TodoRepository todoRepository;
+    
+    public TodoService(TodoRepository todoRepository) {
+        this.todoRepository = todoRepository;
+    }
     
     public List<TodoResponse> getAllTodos() {
         return todoRepository.findAll()
@@ -32,14 +34,13 @@ public class TodoService {
     
     @Transactional
     public TodoResponse createTodo(TodoRequest request) {
-        Todo todo = Todo.builder()
-                .title(request.getTitle())
-                .description(request.getDescription())
-                .priority(request.getPriority())
-                .status(Todo.Status.TODO)
-                .category(request.getCategory())
-                .dueDate(request.getDueDate())
-                .build();
+        Todo todo = new Todo(
+                request.getTitle(),
+                request.getDescription(),
+                request.getPriority(),
+                request.getCategory(),
+                request.getDueDate()
+        );
         return TodoResponse.from(todoRepository.save(todo));
     }
     

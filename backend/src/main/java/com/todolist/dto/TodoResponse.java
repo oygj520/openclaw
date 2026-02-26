@@ -1,14 +1,8 @@
 package com.todolist.dto;
 
 import com.todolist.entity.Todo;
-import lombok.*;
-
 import java.time.LocalDateTime;
 
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
-@Builder
 public class TodoResponse {
     private Long id;
     private String title;
@@ -20,17 +14,47 @@ public class TodoResponse {
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
     
+    public TodoResponse() {}
+    
     public static TodoResponse from(Todo todo) {
-        return TodoResponse.builder()
-                .id(todo.getId())
-                .title(todo.getTitle())
-                .description(todo.getDescription())
-                .priority(todo.getPriority())
-                .status(todo.getStatus())
-                .category(todo.getCategory())
-                .dueDate(todo.getDueDate())
-                .createdAt(todo.getCreatedAt())
-                .updatedAt(todo.getUpdatedAt())
-                .build();
+        TodoResponse response = new TodoResponse();
+        response.setId(todo.getId());
+        response.setTitle(todo.getTitle());
+        response.setDescription(todo.getDescription());
+        response.setPriority(todo.getPriority());
+        response.setStatus(todo.getStatus());
+        response.setCategory(todo.getCategory());
+        response.setDueDate(todo.getDueDate());
+        response.setCreatedAt(todo.getCreatedAt());
+        response.setUpdatedAt(todo.getUpdatedAt());
+        return response;
     }
+    
+    // Getters and Setters
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+    
+    public String getTitle() { return title; }
+    public void setTitle(String title) { this.title = title; }
+    
+    public String getDescription() { return description; }
+    public void setDescription(String description) { this.description = description; }
+    
+    public Todo.Priority getPriority() { return priority; }
+    public void setPriority(Todo.Priority priority) { this.priority = priority; }
+    
+    public Todo.Status getStatus() { return status; }
+    public void setStatus(Todo.Status status) { this.status = status; }
+    
+    public String getCategory() { return category; }
+    public void setCategory(String category) { this.category = category; }
+    
+    public LocalDateTime getDueDate() { return dueDate; }
+    public void setDueDate(LocalDateTime dueDate) { this.dueDate = dueDate; }
+    
+    public LocalDateTime getCreatedAt() { return createdAt; }
+    public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
+    
+    public LocalDateTime getUpdatedAt() { return updatedAt; }
+    public void setUpdatedAt(LocalDateTime updatedAt) { this.updatedAt = updatedAt; }
 }

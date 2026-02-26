@@ -4,7 +4,6 @@ import com.todolist.dto.AuthRequest;
 import com.todolist.dto.AuthResponse;
 import com.todolist.service.UserService;
 import com.todolist.security.JwtUtil;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -14,7 +13,6 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/auth")
-@RequiredArgsConstructor
 @CrossOrigin(origins = "*")
 public class AuthController {
     
@@ -22,6 +20,16 @@ public class AuthController {
     private final UserDetailsService userDetailsService;
     private final UserService userService;
     private final JwtUtil jwtUtil;
+    
+    public AuthController(AuthenticationManager authenticationManager, 
+                          UserDetailsService userDetailsService,
+                          UserService userService, 
+                          JwtUtil jwtUtil) {
+        this.authenticationManager = authenticationManager;
+        this.userDetailsService = userDetailsService;
+        this.userService = userService;
+        this.jwtUtil = jwtUtil;
+    }
     
     @PostMapping("/login")
     public ResponseEntity<AuthResponse> login(@RequestBody AuthRequest request) {
@@ -32,11 +40,7 @@ public class AuthController {
         final UserDetails userDetails = userDetailsService.loadUserByUsername(request.getUsername());
         final String token = jwtUtil.generateToken(userDetails);
         
-        return ResponseEntity.ok(AuthResponse.builder()
-                .token(token)
-                .username(request.getUsername())
-                .message("Login successful")
-                .build());
+        return ResponseEntity.ok(new AuthResponse(token, request.getUsername(), "Login successful"));
     }
     
     @PostMapping("/register")
@@ -46,10 +50,6 @@ public class AuthController {
         final UserDetails userDetails = userDetailsService.loadUserByUsername(request.getUsername());
         final String token = jwtUtil.generateToken(userDetails);
         
-        return ResponseEntity.ok(AuthResponse.builder()
-                .token(token)
-                .username(request.getUsername())
-                .message("Registration successful")
-                .build());
+        return ResponseEntity.ok(new AuthResponse(token, request.getUsername(), "Registration successful"));
     }
 }

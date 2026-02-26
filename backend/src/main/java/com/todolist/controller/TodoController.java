@@ -5,7 +5,6 @@ import com.todolist.dto.TodoResponse;
 import com.todolist.entity.Todo;
 import com.todolist.service.TodoService;
 import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -14,11 +13,14 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/todos")
-@RequiredArgsConstructor
 @CrossOrigin(origins = "*")
 public class TodoController {
     
     private final TodoService todoService;
+    
+    public TodoController(TodoService todoService) {
+        this.todoService = todoService;
+    }
     
     @GetMapping
     public ResponseEntity<List<TodoResponse>> getAllTodos() {
